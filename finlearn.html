@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinLearn - Financial Literacy Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #0ca678;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 10px;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Dictionary Section */
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .dictionary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .term-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .term-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .term-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .term-card p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+        
+        .term-card .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .term-card .read-more:hover {
+            text-decoration: underline;
+        }
+        
+        /* Risk vs Return Section */
+        .risk-return-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .risk-return-chart {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .risk-return-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .risk-return-content h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .risk-return-content p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+        
+        /* Portfolio Simulator */
+        .simulator-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .simulator-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .control-group {
+            margin-bottom: 1rem;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .control-group input, .control-group textarea, .control-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .control-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .simulator-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .result-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .result-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .result-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* AI Portfolio Summarizer */
+        .ai-summarizer {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+        }
+        
+        .ai-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .ai-output {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            min-height: 200px;
+            margin-top: 1.5rem;
+        }
+        
+        .ai-output h4 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .ai-output p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Demo Notice */
+        .demo-notice {
+            background-color: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 5px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .demo-notice h4 {
+            color: #0369a1;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .modal-term {
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-term h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+                padding: 0.8rem 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <span class="logo-icon">💹</span>
+                    <span>FinLearn</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#dictionary" class="active">Investment Dictionary</a></li>
+                    <li><a href="#risk-return">Risk vs Return</a></li>
+                    <li><a href="#portfolio">Portfolio Simulator</a></li>
+                    <li><a href="#ai-summarizer">Portfolio Analysis</a></li>
+                </ul>
+                <div class="mobile-menu">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Master Your Financial Future</h1>
+            <p>FinLearn helps you understand investing principles with interactive tools, comprehensive guides, and portfolio analysis.</p>
+            <a href="#dictionary" class="btn">Explore Investment Terms</a>
+            <a href="#ai-summarizer" class="btn btn-outline">Try Portfolio Analysis</a>
+        </div>
+    </section>
+
+    <!-- Investment Dictionary -->
+    <section id="dictionary">
+        <div class="container">
+            <div class="section-title">
+                <h2>Investment Dictionary</h2>
+                <p>Learn key financial terms and concepts to build your investing knowledge</p>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="search-terms" placeholder="Search for investment terms...">
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <div class="dictionary-grid" id="terms-container">
+                <!-- Terms will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Risk vs Return -->
+    <section id="risk-return" style="background-color: #f3f4f6;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Risk vs Return</h2>
+                <p>Understand the fundamental relationship between risk and potential returns</p>
+            </div>
+            
+            <div class="risk-return-container">
+                <div class="risk-return-chart">
+                    <canvas id="riskReturnChart"></canvas>
+                </div>
+                <div class="risk-return-content">
+                    <h3>The Risk-Return Tradeoff</h3>
+                    <p>The risk-return tradeoff is the principle that potential return rises with an increase in risk. Low levels of uncertainty (low risk) are associated with low potential returns, whereas high levels of uncertainty (high risk) are associated with high potential returns.</p>
+                    <p>According to the risk-return tradeoff, invested money can render higher profits only if the investor is willing to accept the possibility of losses.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Simulator -->
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Portfolio Management Simulator</h2>
+                <p>Experiment with different asset allocations to see how they affect your portfolio performance</p>
+            </div>
+            
+            <div class="simulator-container">
+                <div class="simulator-controls">
+                    <div class="control-group">
+                        <label for="initial-investment">Initial Investment ($)</label>
+                        <input type="number" id="initial-investment" value="10000" min="1000" step="1000">
+                    </div>
+                    <div class="control-group">
+                        <label for="monthly-contribution">Monthly Contribution ($)</label>
+                        <input type="number" id="monthly-contribution" value="100" min="0" step="50">
+                    </div>
+                    <div class="control-group">
+                        <label for="investment-period">Investment Period (Years)</label>
+                        <input type="number" id="investment-period" value="20" min="1" max="50">
+                    </div>
+                </div>
+                
+                <div class="simulator-controls">
+                    <div class="control-group">
+                        <label for="stocks-allocation">Stocks Allocation (%)</label>
+                        <input type="range" id="stocks-allocation" min="0" max="100" value="60">
+                        <span id="stocks-value">60%</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="bonds-allocation">Bonds Allocation (%)</label>
+                        <input type="range" id="bonds-allocation" min="0" max="100" value="30">
+                        <span id="bonds-value">30%</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="cash-allocation">Cash Allocation (%)</label>
+                        <input type="range" id="cash-allocation" min="0" max="100" value="10" disabled>
+                        <span id="cash-value">10%</span>
+                    </div>
+                </div>
+                
+                <button id="simulate-btn" class="btn" style="width: 100%; margin-top: 1rem;">Simulate Portfolio Growth</button>
+                
+                <div class="simulator-results">
+                    <div class="result-card">
+                        <h4>Expected Value</h4>
+                        <div class="value" id="expected-value">$0</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>Best Case</h4>
+                        <div class="value" id="best-case">$0</div>
+                    </div>
+                    <div class="result-card">
+                        <h4>Worst Case</h4>
+                        <div class="value" id="worst-case">$0</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <canvas id="portfolioChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Analysis -->
+    <section id="ai-summarizer" style="background-color: #f3f4f6;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Portfolio Analysis</h2>
+                <p>Get personalized insights and recommendations for your investment portfolio</p>
+            </div>
+            
+            <div class="demo-notice">
+                <h4>Demo Portfolio Analysis</h4>
+                <p>This feature provides sample portfolio analysis based on your inputs. In a production environment, this would be powered by advanced AI algorithms.</p>
+            </div>
+            
+            <div class="ai-summarizer">
+                <div class="ai-inputs">
+                    <div class="control-group">
+                        <label for="portfolio-description">Describe Your Portfolio</label>
+                        <textarea id="portfolio-description" rows="4" placeholder="E.g., I have 60% in tech stocks, 30% in index funds, and 10% in bonds. My risk tolerance is moderate..."></textarea>
+                    </div>
+                    <div class="control-group">
+                        <label for="investment-goals">Investment Goals</label>
+                        <select id="investment-goals">
+                            <option value="retirement">Retirement Planning</option>
+                            <option value="wealth">Wealth Accumulation</option>
+                            <option value="education">Education Funding</option>
+                            <option value="short-term">Short-term Goals</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="risk-tolerance">Risk Tolerance</label>
+                        <select id="risk-tolerance">
+                            <option value="conservative">Conservative</option>
+                            <option value="moderate" selected>Moderate</option>
+                            <option value="aggressive">Aggressive</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="analyze-portfolio" class="btn btn-secondary">Analyze Portfolio</button>
+                
+                <div class="loading" id="ai-loading">
+                    <div class="loading-spinner"></div>
+                    <p>Analyzing your portfolio...</p>
+                </div>
+                
+                <div class="ai-output" id="ai-output">
+                    <h4>Portfolio Analysis</h4>
+                    <p>Enter your portfolio details above and click "Analyze Portfolio" to get personalized insights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FinLearn</h3>
+                    <p>Your comprehensive guide to financial literacy and investment principles.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#dictionary">Investment Dictionary</a></li>
+                        <li><a href="#risk-return">Risk vs Return</a></li>
+                        <li><a href="#portfolio">Portfolio Simulator</a></li>
+                        <li><a href="#ai-summarizer">Portfolio Analysis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Educational Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Beginner's Guide</a></li>
+                        <li><a href="#">Investment Strategies</a></li>
+                        <li><a href="#">Market Analysis</a></li>
+                        <li><a href="#">Retirement Planning</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 FinLearn. All rights reserved. Created for T. Rowe Price Financial Literacy Hackathon.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Term Detail Modal -->
+    <div class="modal" id="term-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-term">
+                <h3 id="modal-term-title">Term Title</h3>
+                <p id="modal-term-definition">Term definition will appear here.</p>
+                <div id="modal-term-details">
+                    <!-- Additional details will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Financial terms data
+        const financialTerms = [
+            {
+                term: "Diversification",
+                definition: "Diversification is a risk management strategy that mixes a wide variety of investments within a portfolio.",
+                details: "The rationale behind this technique is that a portfolio constructed of different kinds of assets will, on average, yield higher long-term returns and lower the risk of any individual holding or security."
+            },
+            {
+                term: "Asset Allocation",
+                definition: "Asset allocation is an investment strategy that aims to balance risk and reward by apportioning a portfolio's assets according to an individual's goals, risk tolerance, and investment horizon.",
+                details: "The three main asset classes - equities, fixed-income, and cash and equivalents - have different levels of risk and return, so each will behave differently over time."
+            },
+            {
+                term: "Compound Interest",
+                definition: "Compound interest is the addition of interest to the principal sum of a loan or deposit, or in other words, interest on interest.",
+                details: "It is the result of reinvesting interest, rather than paying it out, so that interest in the next period is then earned on the principal sum plus previously accumulated interest."
+            },
+            {
+                term: "Risk Tolerance",
+                definition: "Risk tolerance is the degree of variability in investment returns that an investor is willing to withstand.",
+                details: "Risk tolerance is an important component in investing. You should have a realistic understanding of your ability and willingness to stomach large swings in the value of your investments."
+            },
+            {
+                term: "Bull Market",
+                definition: "A bull market is a financial market of a group of securities in which prices are rising or are expected to rise.",
+                details: "The term 'bull market' is most often used to refer to the stock market but can be applied to anything that is traded, such as bonds, real estate, currencies, and commodities."
+            },
+            {
+                term: "Bear Market",
+                definition: "A bear market is a condition in which securities prices fall 20% or more from recent highs amid widespread pessimism and negative investor sentiment.",
+                details: "Bear markets are often associated with declines in an overall market or index like the S&P 500, but individual securities or commodities can also be considered to be in a bear market if they experience a decline of 20% or more over a sustained period."
+            },
+            {
+                term: "Volatility",
+                definition: "Volatility is a statistical measure of the dispersion of returns for a given security or market index.",
+                details: "In most cases, the higher the volatility, the riskier the security. Volatility is often measured as either the standard deviation or variance between returns from that same security or market index."
+            },
+            {
+                term: "Liquidity",
+                definition: "Liquidity describes the degree to which an asset or security can be quickly bought or sold in the market without affecting the asset's price.",
+                details: "Market liquidity refers to the extent to which a market, such as a country's stock market or a city's real estate market, allows assets to be bought and sold at stable prices."
+            }
+        ];
+
+        // Demo portfolio analysis function
+        async function getDemoPortfolioAnalysis(portfolioDescription, goals, riskTolerance) {
+            // Simulate API delay
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Generate demo analysis based on inputs
+            const hasStocks = portfolioDescription.toLowerCase().includes('stock');
+            const hasBonds = portfolioDescription.toLowerCase().includes('bond');
+            const hasFunds = portfolioDescription.toLowerCase().includes('fund');
+            const isTechHeavy = portfolioDescription.toLowerCase().includes('tech');
+            
+            let allocationNote = "";
+            if (hasStocks && hasBonds) {
+                allocationNote = "Your portfolio shows a balanced mix of stocks and bonds, which is generally good for risk management.";
+            } else if (hasStocks && !hasBonds) {
+                allocationNote = "Your portfolio is heavily weighted toward stocks, which may provide higher growth potential but also higher volatility.";
+            } else if (!hasStocks && hasBonds) {
+                allocationNote = "Your portfolio focuses on bonds, which typically offer more stability but lower growth potential.";
+            }
+            
+            let techNote = "";
+            if (isTechHeavy) {
+                techNote = "The heavy technology sector concentration could lead to higher volatility but also potential for above-average returns.";
+            }
+            
+            let riskNote = "";
+            if (riskTolerance === 'conservative') {
+                riskNote = "Your conservative risk profile suggests you prioritize capital preservation over aggressive growth.";
+            } else if (riskTolerance === 'moderate') {
+                riskNote = "Your moderate risk tolerance balances growth potential with risk management.";
+            } else {
+                riskNote = "Your aggressive risk tolerance indicates you're comfortable with higher volatility for potentially greater returns.";
+            }
+            
+            return `PORTFOLIO ANALYSIS REPORT
+
+Based on your portfolio description and ${riskTolerance} risk tolerance, here's our assessment:
+
+ALLOCATION OVERVIEW:
+${allocationNote} ${techNote}
+
+STRENGTHS:
+• ${hasFunds ? "Fund investments provide good diversification" : "Consider adding fund investments for diversification"}
+• ${riskTolerance === 'moderate' || riskTolerance === 'conservative' ? "Risk level appears appropriate for stated goals" : "Ensure your risk level aligns with your investment timeline"}
+
+RECOMMENDATIONS:
+1. ${!hasBonds && riskTolerance !== 'aggressive' ? "Consider adding 10-20% bond allocation for stability" : "Current bond allocation seems appropriate"}
+2. ${!hasFunds ? "Explore index funds for broader market exposure" : "Fund allocation provides good market coverage"}
+3. Review and rebalance portfolio annually
+4. Maintain emergency fund of 3-6 months expenses
+
+GOAL ALIGNMENT:
+Your portfolio structure appears ${goals.toLowerCase().includes('retirement') ? 'well-suited for long-term retirement planning' : 'appropriate for your stated goals'}.
+
+${riskNote}
+
+EDUCATIONAL INSIGHT:
+Remember that consistent investing over time often yields better results than trying to time the market. Dollar-cost averaging can help mitigate market volatility.
+
+Note: This is a demo analysis. For personalized financial advice, consult a qualified financial advisor.`;
+        }
+        
+        // Initialize the dictionary
+        function initializeDictionary() {
+            const termsContainer = document.getElementById('terms-container');
+            
+            financialTerms.forEach(term => {
+                const termCard = document.createElement('div');
+                termCard.className = 'term-card';
+                termCard.innerHTML = `
+                    <h3>${term.term}</h3>
+                    <p>${term.definition}</p>
+                    <a href="#" class="read-more" data-term="${term.term}">Read More →</a>
+                `;
+                termsContainer.appendChild(termCard);
+            });
+            
+            // Add event listeners to read more links
+            document.querySelectorAll('.read-more').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const termName = this.getAttribute('data-term');
+                    openTermModal(termName);
+                });
+            });
+            
+            // Add search functionality
+            document.getElementById('search-terms').addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const termCards = document.querySelectorAll('.term-card');
+                
+                termCards.forEach(card => {
+                    const termTitle = card.querySelector('h3').textContent.toLowerCase();
+                    if (termTitle.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // Open term modal with details
+        function openTermModal(termName) {
+            const term = financialTerms.find(t => t.term === termName);
+            if (!term) return;
+            
+            document.getElementById('modal-term-title').textContent = term.term;
+            document.getElementById('modal-term-definition').textContent = term.definition;
+            document.getElementById('modal-term-details').innerHTML = `<p>${term.details}</p>`;
+            
+            document.getElementById('term-modal').style.display = 'flex';
+        }
+        
+        // Close modal
+        document.querySelector('.close-modal').addEventListener('click', function() {
+            document.getElementById('term-modal').style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('term-modal');
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Initialize risk-return chart
+        function initializeRiskReturnChart() {
+            const ctx = document.getElementById('riskReturnChart').getContext('2d');
+            const riskReturnChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Cash & Equivalents',
+                            data: [{x: 1, y: 2}],
+                            backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                            pointRadius: 10
+                        },
+                        {
+                            label: 'Bonds',
+                            data: [{x: 3, y: 4}],
+                            backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                            pointRadius: 10
+                        },
+                        {
+                            label: 'Stocks',
+                            data: [{x: 7, y: 9}],
+                            backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                            pointRadius: 10
+                        },
+                        {
+                            label: 'Cryptocurrencies',
+                            data: [{x: 9, y: 12}],
+                            backgroundColor: 'rgba(255, 206, 86, 0.7)',
+                            pointRadius: 10
+                        }
+                    ]
+                },
+                options: {
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Risk Level (1-10)'
+                            },
+                            min: 0,
+                            max: 10
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Expected Annual Return (%)'
+                            },
+                            min: 0,
+                            max: 15
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Risk vs Return of Different Asset Classes'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: Risk ${context.parsed.x}, Return ${context.parsed.y}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Portfolio simulator functionality
+        function initializePortfolioSimulator() {
+            // Update allocation values when sliders change
+            const stocksSlider = document.getElementById('stocks-allocation');
+            const bondsSlider = document.getElementById('bonds-allocation');
+            const cashSlider = document.getElementById('cash-allocation');
+            
+            stocksSlider.addEventListener('input', updateAllocations);
+            bondsSlider.addEventListener('input', updateAllocations);
+            
+            function updateAllocations() {
+                const stocksValue = parseInt(stocksSlider.value);
+                const bondsValue = parseInt(bondsSlider.value);
+                const cashValue = 100 - stocksValue - bondsValue;
+                
+                document.getElementById('stocks-value').textContent = `${stocksValue}%`;
+                document.getElementById('bonds-value').textContent = `${bondsValue}%`;
+                document.getElementById('cash-value').textContent = `${cashValue}%`;
+                
+                // Adjust bonds slider if needed to ensure total is 100%
+                if (cashValue < 0) {
+                    bondsSlider.value = 100 - stocksValue;
+                    document.getElementById('bonds-value').textContent = `${bondsSlider.value}%`;
+                    cashSlider.value = 0;
+                    document.getElementById('cash-value').textContent = '0%';
+                } else {
+                    cashSlider.value = cashValue;
+                }
+            }
+            
+            // Simulate portfolio growth
+            document.getElementById('simulate-btn').addEventListener('click', simulatePortfolio);
+            
+            function simulatePortfolio() {
+                const initialInvestment = parseFloat(document.getElementById('initial-investment').value);
+                const monthlyContribution = parseFloat(document.getElementById('monthly-contribution').value);
+                const years = parseInt(document.getElementById('investment-period').value);
+                const stocksAllocation = parseInt(stocksSlider.value) / 100;
+                const bondsAllocation = parseInt(bondsSlider.value) / 100;
+                const cashAllocation = parseInt(cashSlider.value) / 100;
+                
+                // Expected returns for each asset class (annual)
+                const stocksReturn = 0.07; // 7% average annual return for stocks
+                const bondsReturn = 0.03; // 3% average annual return for bonds
+                const cashReturn = 0.01; // 1% average annual return for cash
+                
+                // Standard deviations for each asset class (risk)
+                const stocksStdDev = 0.15; // 15% standard deviation for stocks
+                const bondsStdDev = 0.05; // 5% standard deviation for bonds
+                const cashStdDev = 0.01; // 1% standard deviation for cash
+                
+                // Calculate portfolio expected return and risk
+                const portfolioReturn = (stocksAllocation * stocksReturn) + 
+                                      (bondsAllocation * bondsReturn) + 
+                                      (cashAllocation * cashReturn);
+                
+                const portfolioVariance = Math.pow(stocksAllocation * stocksStdDev, 2) +
+                                        Math.pow(bondsAllocation * bondsStdDev, 2) +
+                                        Math.pow(cashAllocation * cashStdDev, 2);
+                
+                const portfolioStdDev = Math.sqrt(portfolioVariance);
+                
+                // Calculate future value using compound interest formula
+                // FV = PV * (1 + r)^n + PMT * [((1 + r)^n - 1) / r]
+                // For monthly contributions, we need to adjust the rate and periods
+                const months = years * 12;
+                const monthlyReturn = Math.pow(1 + portfolioReturn, 1/12) - 1;
+                
+                let futureValue = initialInvestment * Math.pow(1 + portfolioReturn, years);
+                futureValue += monthlyContribution * ((Math.pow(1 + monthlyReturn, months) - 1) / monthlyReturn) * (1 + monthlyReturn);
+                
+                // Calculate best and worst case scenarios (using ±1 standard deviation)
+                const bestCaseReturn = portfolioReturn + portfolioStdDev;
+                const worstCaseReturn = portfolioReturn - portfolioStdDev;
+                
+                const bestCaseMonthlyReturn = Math.pow(1 + bestCaseReturn, 1/12) - 1;
+                const worstCaseMonthlyReturn = Math.pow(1 + worstCaseReturn, 1/12) - 1;
+                
+                let bestCaseValue = initialInvestment * Math.pow(1 + bestCaseReturn, years);
+                bestCaseValue += monthlyContribution * ((Math.pow(1 + bestCaseMonthlyReturn, months) - 1) / bestCaseMonthlyReturn) * (1 + bestCaseMonthlyReturn);
+                
+                let worstCaseValue = initialInvestment * Math.pow(1 + worstCaseReturn, years);
+                worstCaseValue += monthlyContribution * ((Math.pow(1 + worstCaseMonthlyReturn, months) - 1) / worstCaseMonthlyReturn) * (1 + worstCaseMonthlyReturn);
+                
+                // Update UI with results
+                document.getElementById('expected-value').textContent = `$${futureValue.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}`;
+                document.getElementById('best-case').textContent = `$${bestCaseValue.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}`;
+                document.getElementById('worst-case').textContent = `$${worstCaseValue.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}`;
+                
+                // Update chart with projection
+                updatePortfolioChart(initialInvestment, monthlyContribution, portfolioReturn, years);
+            }
+            
+            // Initialize portfolio chart
+            function updatePortfolioChart(initial, monthly, returnRate, years) {
+                const ctx = document.getElementById('portfolioChart').getContext('2d');
+                
+                // Generate data points for each year
+                const labels = [];
+                const data = [];
+                
+                let balance = initial;
+                for (let i = 0; i <= years; i++) {
+                    labels.push(`Year ${i}`);
+                    data.push(balance);
+                    
+                    // For the next year, add monthly contributions and apply return
+                    if (i < years) {
+                        // Add monthly contributions for the year
+                        balance += monthly * 12;
+                        // Apply annual return
+                        balance *= (1 + returnRate);
+                    }
+                }
+                
+                // Destroy existing chart if it exists
+                if (window.portfolioChartInstance) {
+                    window.portfolioChartInstance.destroy();
+                }
+                
+                // Create new chart
+                window.portfolioChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Portfolio Value',
+                            data: data,
+                            borderColor: 'rgb(37, 99, 235)',
+                            backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                            tension: 0.1,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Projected Portfolio Growth'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `Value: $${context.parsed.y.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return '$' + value.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Initialize with default values
+            updateAllocations();
+            simulatePortfolio();
+        }
+        
+        // Portfolio Analysis functionality
+        function initializePortfolioAnalysis() {
+            document.getElementById('analyze-portfolio').addEventListener('click', async function() {
+                const portfolioDescription = document.getElementById('portfolio-description').value;
+                const goals = document.getElementById('investment-goals').options[document.getElementById('investment-goals').selectedIndex].text;
+                const riskTolerance = document.getElementById('risk-tolerance').value;
+                
+                if (!portfolioDescription.trim()) {
+                    alert('Please describe your portfolio to get an analysis.');
+                    return;
+                }
+                
+                // Show loading indicator
+                document.getElementById('ai-loading').style.display = 'block';
+                document.getElementById('ai-output').style.display = 'none';
+                
+                try {
+                    const analysis = await getDemoPortfolioAnalysis(portfolioDescription, goals, riskTolerance);
+                    
+                    // Hide loading indicator and show results
+                    document.getElementById('ai-loading').style.display = 'none';
+                    document.getElementById('ai-output').style.display = 'block';
+                    document.getElementById('ai-output').innerHTML = `
+                        <h4>Portfolio Analysis Report</h4>
+                        <div style="white-space: pre-wrap;">${analysis}</div>
+                    `;
+                } catch (error) {
+                    console.error('Error in portfolio analysis:', error);
+                    document.getElementById('ai-loading').style.display = 'none';
+                    document.getElementById('ai-output').style.display = 'block';
+                    document.getElementById('ai-output').innerHTML = `
+                        <h4>Error</h4>
+                        <p>Sorry, there was an unexpected error. Please try again.</p>
+                    `;
+                }
+            });
+        }
+        
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+        
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDictionary();
+            initializeRiskReturnChart();
+            initializePortfolioSimulator();
+            initializePortfolioAnalysis();
+        });
+    </script>
+</body>
+</html>
